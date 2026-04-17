@@ -1,0 +1,228 @@
+type Video = 
+ record {
+   creatorId: UserId;
+   description: text;
+   dislikeCount: nat;
+   duration: nat;
+   genre: text;
+   id: nat;
+   isDeleted: bool;
+   isPremium: bool;
+   likeCount: int;
+   tags: vec text;
+   thumbnailUrl: text;
+   title: text;
+   uploadedAt: Timestamp;
+   videoUrl: text;
+   viewCount: nat;
+ };
+type User_Public = 
+ record {
+   age: nat;
+   createdAt: Timestamp;
+   id: UserId;
+   isBanned: bool;
+   lastLoginAt: Timestamp;
+   profileColor: text;
+   role: variant {
+           admin;
+           user;
+         };
+   username: text;
+ };
+type UserId = nat;
+type Timestamp = int;
+type Result_9 = 
+ variant {
+   err: text;
+   ok: vec DailyMission;
+ };
+type Result_8 = 
+ variant {
+   err: text;
+   ok: vec nat;
+ };
+type Result_7 = 
+ variant {
+   err: text;
+   ok: vec Notification;
+ };
+type Result_6 = 
+ variant {
+   err: text;
+   ok: vec CreditTransaction;
+ };
+type Result_5 = 
+ variant {
+   err: text;
+   ok: record {
+         badges: vec text;
+         level: nat;
+         xp: nat;
+       };
+ };
+type Result_4 = 
+ variant {
+   err: text;
+   ok: User_Public;
+ };
+type Result_3 = 
+ variant {
+   err: text;
+   ok: vec Video;
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type Result_12 = 
+ variant {
+   err: text;
+   ok: vec AdminAction;
+ };
+type Result_11 = 
+ variant {
+   err: text;
+   ok: vec User_Public;
+ };
+type Result_10 = 
+ variant {
+   err: text;
+   ok:
+    record {
+      topVideos: vec Video;
+      totalUsers: nat;
+      totalVideos: nat;
+      totalViews: nat;
+    };
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type Notification = 
+ record {
+   createdAt: Timestamp;
+   id: nat;
+   isRead: bool;
+   link: text;
+   message: text;
+   notifType: text;
+   userId: UserId;
+ };
+type DailyMission = 
+ record {
+   completed: bool;
+   description: text;
+   id: nat;
+   progress: nat;
+   reward: nat;
+   target: nat;
+ };
+type CreditTransaction = 
+ record {
+   amount: int;
+   createdAt: Timestamp;
+   id: nat;
+   reason: text;
+   userId: UserId;
+ };
+type Comment = 
+ record {
+   body: text;
+   createdAt: Timestamp;
+   id: nat;
+   isDeleted: bool;
+   likeCount: int;
+   parentId: opt nat;
+   userId: UserId;
+   username: text;
+   videoId: nat;
+ };
+type AdminAction = 
+ record {
+   action: text;
+   adminId: UserId;
+   createdAt: Timestamp;
+   id: nat;
+   targetId: nat;
+   targetType: text;
+ };
+service : {
+  addComment: (token: text, videoId: nat, body: text, parentId: opt nat) ->
+   (Result);
+  addToWatchlist: (token: text, videoId: nat) -> (Result_1);
+  adminAdjustCredits: (token: text, userId: nat, amount: int) -> (Result_1);
+  adminDeleteUser: (token: text, userId: nat) -> (Result_1);
+  adminDeleteVideo: (token: text, videoId: nat) -> (Result_1);
+  awardCredits: (token: text, amount: nat, reason: text) -> (Result_1);
+  banUser: (token: text, userId: nat) -> (Result_1);
+  changePassword: (token: text, oldPassword: text, newPassword: text) ->
+   (Result_1);
+  claimDailyLogin: (token: text) -> (Result);
+  deleteVideo: (token: text, videoId: nat) -> (Result_1);
+  followUser: (token: text, targetUserId: nat) -> (Result_1);
+  getActionLog: (token: text) -> (Result_12);
+  getAllUsers: (token: text, search: opt text) -> (Result_11);
+  getAnalytics: (token: text) -> (Result_10);
+  getComments: (videoId: nat) -> (vec Comment) query;
+  getCreatorVideos: (creatorId: nat) -> (vec Video) query;
+  getDailyMissions: (token: text) -> (Result_9);
+  getFollowers: (userId: nat) -> (vec nat) query;
+  getFollowing: (token: text) -> (Result_8);
+  getMe: (token: text) -> (Result_4);
+  getNotifications: (token: text) -> (Result_7);
+  getPublicProfile: (userId: nat) ->
+   (opt
+     record {
+       badges: vec text;
+       followersCount: nat;
+       followingCount: nat;
+       level: nat;
+       totalCreditsEarned: nat;
+       totalUploads: nat;
+       username: text;
+     }) query;
+  getTransactionHistory: (token: text) -> (Result_6);
+  getUnreadNotificationCount: (token: text) -> (Result);
+  getUserBalance: (userId: nat) -> (nat) query;
+  getUserCredits: (token: text) -> (Result);
+  getUserLevel: (token: text) -> (Result_5);
+  getUserProfile: (token: text) -> (Result_4);
+  getVideoById: (videoId: nat) -> (opt Video) query;
+  getVideos: (genre: opt text, sortBy: variant {
+                                         newest;
+                                         topRated;
+                                         trending;
+                                       }, limit: nat, offset: nat) ->
+   (vec Video) query;
+  getWatchlist: (token: text) -> (Result_3);
+  likeVideo: (token: text, videoId: nat, isLike: bool) -> (Result_1);
+  login: (username: text, password: text) -> (Result_2);
+  logout: (token: text) -> (Result_1);
+  markNotificationRead: (token: text, notifId: nat) -> (Result_1);
+  recordView: (token: text, videoId: nat, watchedSeconds: nat) -> (Result_1);
+  register: (username: text, password: text, age: nat, securityQuestion:
+   opt text, securityAnswer: opt text) -> (Result_2);
+  removeFromWatchlist: (token: text, videoId: nat) -> (Result_1);
+  searchVideos: (searchQuery: text, genre: opt text, sortBy:
+   variant {
+     newest;
+     topRated;
+     trending;
+   }) -> (vec Video) query;
+  spendCredits: (token: text, amount: nat, reason: text) -> (Result_1);
+  unbanUser: (token: text, userId: nat) -> (Result_1);
+  unfollowUser: (token: text, targetUserId: nat) -> (Result_1);
+  uploadVideo: (token: text, title: text, description: text, genre: text,
+   tags: vec text, videoUrl: text, thumbnailUrl: text, duration: nat,
+   isPremium: bool) -> (Result);
+  validateSession: (token: text) -> (Result);
+}

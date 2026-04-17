@@ -1,0 +1,26 @@
+{
+  "overview": "A full-stack anime streaming and creator platform with a Roblox-style credit economy, username+password auth, gamification, social features, and admin tools — built on the Internet Computer.",
+  "features": [
+    "Browse and stream anime videos by genre, trending, and new",
+    "Creator upload dashboard with stats and credit earnings",
+    "Custom username+password authentication with age verification",
+    "Credit economy: earn by watching, uploading, and engaging; spend on premium content and boosts",
+    "Gamification: levels, badges, daily missions, and login streaks",
+    "Social: comments, likes, follows, and notification bell",
+    "Search and filter by title, tags, and genre",
+    "Admin panel: manage users, videos, credits, and analytics",
+    "8 seed anime entries pre-loaded for a full-looking platform"
+  ],
+  "category": "entertainment",
+  "tags": [
+    "anime",
+    "streaming",
+    "creator-platform",
+    "credit-economy",
+    "gamification",
+    "social",
+    "video",
+    "dark-theme"
+  ],
+  "last_updated": "2026-04-17T09:59:25.785Z"
+}
